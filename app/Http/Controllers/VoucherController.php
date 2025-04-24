@@ -20,8 +20,13 @@ class VoucherController extends Controller
     public function addData(Request $request)
     {
         $data = Voucher::create([
-            'ten_voucher' => $request->ten_voucher,
-            'gia' => $request->gia,
+            'ma_code' => $request->ma_code,
+            'thoi_gian_bat_dau' => $request->thoi_gian_bat_dau,
+            'thoi_gian_ket_thuc' => $request->thoi_gian_ket_thuc,
+            'loai_giam' => $request->loai_giam,
+            'so_giam_gia' => $request->so_giam_gia,
+            'so_tien_toi_da' => $request->so_tien_toi_da,
+            've_toi_thieu' => $request->ve_toi_thieu,
             'tinh_trang' => $request->tinh_trang
         ]);
         return response()->json([

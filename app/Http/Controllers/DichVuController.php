@@ -22,6 +22,7 @@ class DichVuController extends Controller
         $data = DichVu::create([
             'ten_dich_vu' => $request->ten_dich_vu,
             'gia' => $request->gia,
+            'mo_ta' => $request->mo_ta,
             'tinh_trang' => $request->tinh_trang
         ]);
         return response()->json([
