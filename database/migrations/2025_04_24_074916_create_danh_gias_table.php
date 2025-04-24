@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('danh_gias', function (Blueprint $table) {
             $table->id();
+            $table->integer('id_khach_hang');
+            $table->integer('id_ve');
+            $table->integer('so_sao');
+            $table->longText('noi_dung');
+            $table->integer('tinh_trang')->default(1);
             $table->timestamps();
         });
     }

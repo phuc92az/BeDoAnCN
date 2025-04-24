@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('chuc_vus', function (Blueprint $table) {
             $table->id();
+            $table->string('ten_chuc_vu');
+            $table->string('slug_chuc_vu')->unique();
+            $table->integer('tinh_trang')->default(1);
             $table->timestamps();
         });
     }

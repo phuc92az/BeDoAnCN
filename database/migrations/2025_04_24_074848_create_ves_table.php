@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('ma_ve')->unique(); // Mã vé duy nhất
             $table->integer('gia_ve'); // Giá vé tại thời điểm mua
             $table->integer('id_don_dat_ve'); // Thêm khóa ngoại đến đơn hàng
-            $table->integer('id_xuat_chieu');
+            $table->integer('id_suat_chieu');
             $table->string('ten_ghe'); // Mã vé duy nhất
             $table->integer('tinh_trang')->default(1); //
             $table->timestamps();

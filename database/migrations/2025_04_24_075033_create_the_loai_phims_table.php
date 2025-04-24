@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('the_loai_phims', function (Blueprint $table) {
             $table->id();
+            $table->string('ten_the_loai');
+            $table->string('slug_the_loai')->unique();
+            $table->integer('tinh_trang')->default(1);
             $table->timestamps();
         });
     }

@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('nhan_viens', function (Blueprint $table) {
             $table->id();
+            $table->string('email')->unique();
+            $table->string('ho_va_ten');
+            $table->string('password');
+            $table->string('so_dien_thoai')->nullable();
+            $table->string('dia_chi')->nullable();
+            $table->date('ngay_sinh')->nullable();
+            $table->integer('tinh_trang')->default(1);
+            $table->string('avatar')->nullable();
+            $table->integer('id_chuc_vu');
+            $table->integer('is_master')->default(0);
             $table->timestamps();
         });
     }

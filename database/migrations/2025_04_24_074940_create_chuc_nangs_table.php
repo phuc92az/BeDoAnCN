@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('chuc_nangs', function (Blueprint $table) {
             $table->id();
+            $table->string('ten_chuc_nang');
             $table->timestamps();
         });
     }
