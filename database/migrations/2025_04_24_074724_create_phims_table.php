@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('ten_phim');
             $table->string('dao_dien')->nullable();
             $table->string('dien_vien')->nullable();
+            $table->string('hinh_anh')->nullable();
             $table->date('ngay_phat_hanh')->nullable();
             $table->integer('thoi_luong')->nullable(); // Tính bằng phút
             $table->longText('mo_ta')->nullable();

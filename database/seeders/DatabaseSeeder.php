@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             DichVuSeeder::class,
             ChiTietDichVuSeeder::class,
             VoucherSeeder::class,
+            ChucNangSeeder::class,
             // DonHangSeeder::class,
             // DanhGiaSeeder::class,
             // ChucNangSeeder::class,
