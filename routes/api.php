@@ -5,9 +5,12 @@ use App\Http\Controllers\ChucVuController;
 use App\Http\Controllers\TheLoaiPhimController;
 use App\Http\Controllers\PhongChieuController;
 use App\Http\Controllers\DichVuController;
+use App\Http\Controllers\GheController;
 use App\Http\Controllers\KhachHangController;
 use App\Http\Controllers\NhanVienController;
 use App\Http\Controllers\PhimController;
+use App\Http\Controllers\SuatChieuController;
+use App\Http\Controllers\VeController;
 use App\Http\Controllers\VoucherController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -52,13 +55,16 @@ Route::post('/admin/dich-vu/add-data', [DichVuController::class, 'addData']);
 Route::get('/admin/voucher/get-data', [VoucherController::class, 'getData']);
 Route::post('/admin/voucher/add-data', [VoucherController::class, 'addData']);
 
+//Suất Chiếu
+Route::get('/admin/suat-chieu/get-data', [SuatChieuController::class, 'getData']);
+Route::post('/admin/suat-chieu/add-data', [SuatChieuController::class, 'addData']);
 
 
+//Vé
+Route::get('/admin/ve/get-data', [VeController::class, 'getData']);
 
-
-
-
-
+// Ghế
+Route::get('/admin/ghe/get-data', [GheController::class, 'getData']);
 
 
 

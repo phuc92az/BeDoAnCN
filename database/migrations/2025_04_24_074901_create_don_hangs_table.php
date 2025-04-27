@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('tong_tien');
             $table->integer('giam_gia');
             $table->integer('is_thanh_toan');
-            $table->integer('id_voucher');
+            $table->integer('id_voucher')->nullable();
             $table->timestamps();
         });
     }
