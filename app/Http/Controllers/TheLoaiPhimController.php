@@ -20,14 +20,50 @@ class TheLoaiPhimController extends Controller
 
     public function addData(Request $request)
     {
-        $data = TheLoaiPhim::create([
-            'ten_the_loai' => $request->ten_the_loai,
+        TheLoaiPhim::create([
+            'ten_the_loai'  => $request->ten_the_loai,
             'slug_the_loai' => $request->slug_the_loai,
-            'tinh_trang' => $request->tinh_trang
+            'tinh_trang'    => $request->tinh_trang
         ]);
         return response()->json([
             'status' => true,
-            'message' => 'Thêm Thể Loại Phim thành công',
+            'message' => 'Thêm Thể Loại Phim ' . $request->ten_the_loai . ' thành công',
+        ]);
+    }
+
+    public function update(Request $request)
+    {
+        TheLoaiPhim::where('id', $request->id)->update([
+            'ten_the_loai'  => $request->ten_the_loai,
+            'slug_the_loai' => $request->slug_the_loai,
+            'tinh_trang'    => $request->tinh_trang
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Cập nhật Thể Loại Phim ' . $request->ten_the_loai . ' thành công',
+        ]);
+    }
+
+    public function destroy(Request $request)
+    {
+        TheLoaiPhim::where('id', $request->id)->delete();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Xóa Thể Loại Phim thành công',
+        ]);
+    }
+
+    public function changeStatus(Request $request)
+    {
+        $theloai = TheLoaiPhim::where('id', $request->id)->first();
+        $theloai->tinh_trang = !$theloai->tinh_trang;
+        $theloai->save();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Thay đổi trạng thái Thể Loại Phim thành công',
         ]);
     }
 }

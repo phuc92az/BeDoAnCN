@@ -11,7 +11,7 @@ class ChucVuController extends Controller
     {
         $data = ChucVu::all();
         return response()->json([
-            'success' => true,
+            'status' => true,
             'message' => 'Lấy dữ liệu thành công',
             'data' => $data
         ]);
