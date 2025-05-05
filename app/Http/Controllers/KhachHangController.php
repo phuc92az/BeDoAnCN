@@ -11,9 +11,10 @@ class KhachHangController extends Controller
     {
         $data = KhachHang::all();
         return response()->json([
-            'success' => true,
+            'status' => true,
             'message' => 'Lấy dữ liệu thành công',
             'data' => $data
         ]);
     }
+
 }
