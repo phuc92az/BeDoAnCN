@@ -23,6 +23,7 @@ class GheController extends Controller
     {
         Ghe::create([
             'ten_ghe'           => $request->ten_ghe,
+            'gia_ghe'           => $request->gia_ghe,
             'tinh_trang'        => $request->tinh_trang,
             'id_phong_chieu'    => $request->id_phong_chieu
         ]);
@@ -37,6 +38,7 @@ class GheController extends Controller
     {
         Ghe::where('id', $request->id)->update([
             'ten_ghe'           => $request->ten_ghe,
+            'gia_ghe'           => $request->gia_ghe,
             'tinh_trang'        => $request->tinh_trang,
             'id_phong_chieu'    => $request->id_phong_chieu
         ]);

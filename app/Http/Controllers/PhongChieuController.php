@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ghe;
 use App\Models\PhongChieu;
 use Illuminate\Http\Request;
 
@@ -61,10 +62,44 @@ class PhongChieuController extends Controller
         $phong_chieu = PhongChieu::where('id', $request->id)->first();
         $phong_chieu->tinh_trang = !$phong_chieu->tinh_trang;
         $phong_chieu->save();
-        
+
         return response()->json([
             'status' => true,
             'message' => 'Thay đổi trạng thái phòng chiếu thành công',
+        ]);
+    }
+
+    public function taoGheAuto(Request $request)
+    {
+        Ghe::where('id_phong_chieu', $request->id)->delete();
+        for ($i = 0; $i < $request->hang_doc; $i++) {
+            for ($j = 0; $j < $request->hang_ngang; $j++) {
+                $ten_ghe = chr($i + 65) . ($j + 1);
+                $gia_ghe = rand(8, 18) * 50;
+
+                Ghe::create([
+                    'ten_ghe'       => $ten_ghe,
+                    'gia_ghe'       => $gia_ghe,
+                    'tinh_trang'    => 1,
+                    'id_phong_chieu' => $request->id,
+                ]);
+            }
+        }
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Tạo ghế tự động cho phòng chiếu thành công',
+        ]);
+    }
+
+    public function search(Request $request)
+    {
+        $noi_dung = '%' . $request->noi_dung . '%';
+
+        $data = PhongChieu::where('ten_phong', 'like', $noi_dung)->get();
+
+        return response()->json([
+            'data' => $data
         ]);
     }
 }

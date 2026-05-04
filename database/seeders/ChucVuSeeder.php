@@ -11,23 +11,39 @@ class ChucVuSeeder extends Seeder
     {
         $chucVu = [
             [
-                'ten_chuc_vu' => 'Quản lý',
-                'slug_chuc_vu' => 'quan-ly',
-                'tinh_trang' => 1,
+                'id' => 1,
+                'ten_chuc_vu' => 'Admin',
+                'slug_chuc_vu' => 'admin',
+                'tinh_trang'    => 1
             ],
             [
+                'id' => 2,
+                'ten_chuc_vu' => 'Quản lý',
+                'slug_chuc_vu' => 'quan-ly',
+                'tinh_trang'    => 1
+            ],
+            [
+                'id' => 3,
                 'ten_chuc_vu' => 'Nhân viên bán vé',
                 'slug_chuc_vu' => 'nhan-vien-ban-ve',
                 'tinh_trang' => 1,
             ],
             [
+                'id' => 4,
                 'ten_chuc_vu' => 'Nhân viên kỹ thuật',
                 'slug_chuc_vu' => 'nhan-vien-ky-thuat',
                 'tinh_trang' => 1,
             ],
             [
+                'id' => 5,
                 'ten_chuc_vu' => 'Nhân viên bán đồ ăn',
                 'slug_chuc_vu' => 'nhan-vien-ban-do-an',
+                'tinh_trang' => 1,
+            ],
+            [
+                'id' => 6,
+                'ten_chuc_vu' => 'Nhân viên soát vé',
+                'slug_chuc_vu' => 'nhan-vien-soat-ve',
                 'tinh_trang' => 1,
             ],
         ];

@@ -11,12 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('the_loai_phims', function (Blueprint $table) {
-            $table->id();
-            $table->string('ten_the_loai');
-            $table->string('slug_the_loai')->unique();
-            $table->integer('tinh_trang')->default(1);
-            $table->timestamps();
+        Schema::table('nhan_viens', function (Blueprint $table) {
+            $table->string('hash_reset')->nullable();
+            $table->string('hash_active')->nullable();
         });
     }
 
@@ -25,6 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('the_loai_phims');
+        Schema::table('nhan_viens', function (Blueprint $table) {
+            //
+        });
     }
 };

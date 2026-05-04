@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Phim;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -11,7 +12,7 @@ class SuatChieuSeeder extends Seeder
     public function run(): void
     {
         $suatChieu = [];
-        $gioChieu = [
+        $showtimes = [
             ['bat_dau' => '09:00:00', 'ket_thuc' => '11:00:00'],
             ['bat_dau' => '11:30:00', 'ket_thuc' => '13:30:00'],
             ['bat_dau' => '14:00:00', 'ket_thuc' => '16:00:00'],
@@ -20,43 +21,36 @@ class SuatChieuSeeder extends Seeder
             ['bat_dau' => '21:30:00', 'ket_thuc' => '23:30:00'],
         ];
 
-        $ngayChieu = [
-            Carbon::now()->format('Y-m-d'),
-            Carbon::now()->addDay()->format('Y-m-d'),
-            Carbon::now()->addDays(2)->format('Y-m-d'),
-        ];
+        $startDate = Carbon::create(2025, 7, 1);
+        $days = 7;
+        $phimDangChieu = Phim::where('tinh_trang', 2)->pluck('id')->toArray();
 
-        foreach ($ngayChieu as $ngay) {
-            foreach ($gioChieu as $gio) {
-                // Suất chiếu cho phim Avengers: Endgame
-                $suatChieu[] = [
-                    'id_phim' => 1,
-                    'id_phong_chieu' => 1,
-                    'ngay_chieu' => $ngay,
-                    'thoi_gian_bat_dau' => $gio['bat_dau'],
-                    'thoi_gian_ket_thuc' => $gio['ket_thuc'],
-                    'tinh_trang' => 1,
-                ];
-
-                // Suất chiếu cho phim Frozen II
-                $suatChieu[] = [
-                    'id_phim' => 2,
-                    'id_phong_chieu' => 2,
-                    'ngay_chieu' => $ngay,
-                    'thoi_gian_bat_dau' => $gio['bat_dau'],
-                    'thoi_gian_ket_thuc' => $gio['ket_thuc'],
-                    'tinh_trang' => 1,
-                ];
-
-                // Suất chiếu cho phim The Conjuring
-                $suatChieu[] = [
-                    'id_phim' => 3,
-                    'id_phong_chieu' => 3,
-                    'ngay_chieu' => $ngay,
-                    'thoi_gian_bat_dau' => $gio['bat_dau'],
-                    'thoi_gian_ket_thuc' => $gio['ket_thuc'],
-                    'tinh_trang' => 1,
-                ];
+        for ($day = 0; $day < $days; $day++) {
+            $currentDate = $startDate->copy()->addDays($day);
+            // Chọn ngẫu nhiên số lượng phim trong khoảng (3-8) phim mỗi ngày để tạo sự khác biệt
+            $soPhimTrongNgay = rand(3, min(9, count($phimDangChieu)));
+            // Lấy ngẫu nhiên phim trong ngày không trùng lặp
+            $phimTrongNgay = collect($phimDangChieu)->shuffle()->take($soPhimTrongNgay);
+            foreach ($phimTrongNgay as $id_phim) {
+                // Số suất chiếu mỗi phim trong ngày khác nhau (1-3 suất)
+                $soSuatPhimTrongNgay = rand(1, 4);
+                // Lấy ngẫu nhiên khung giờ chiếu cho phim đó
+                $khungGioTrongNgay = collect($showtimes)->shuffle()->take($soSuatPhimTrongNgay);
+                // Chọn ngẫu nhiên phòng chiếu
+                $phongChieuIds = range(1, 10);
+                shuffle($phongChieuIds);
+                foreach ($khungGioTrongNgay as $index => $showtime) {
+                    $suatChieu[] = [
+                        'id_phim' => $id_phim,
+                        'id_phong_chieu' => $phongChieuIds[$index % 10], // tránh trùng phòng
+                        'ngay_chieu' => $currentDate->toDateString(),
+                        'thoi_gian_bat_dau' => $showtime['bat_dau'],
+                        'thoi_gian_ket_thuc' => $showtime['ket_thuc'],
+                        'tinh_trang' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                }
             }
         }
 

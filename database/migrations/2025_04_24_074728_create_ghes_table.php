@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('ghes', function (Blueprint $table) {
             $table->id();
             $table->string('ten_ghe'); // Ví dụ: A1, B5, VIP1
+            $table->string('gia_ghe'); 
             $table->integer('tinh_trang')->default(1);
             $table->integer('id_phong_chieu');
             $table->timestamps();

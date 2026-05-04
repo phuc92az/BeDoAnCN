@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('dich_vus', function (Blueprint $table) {
             $table->id();
             $table->string('ten_dich_vu');
+            $table->string('hinh_anh');
             $table->integer('gia');
             $table->longText('mo_ta');
             $table->integer('tinh_trang')->default(1);

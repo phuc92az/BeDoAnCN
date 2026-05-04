@@ -12,17 +12,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            TheLoaiPhimSeeder::class,
             PhimSeeder::class,
+            BaiVietSeeder::class,
             PhongChieuSeeder::class,
-            GheSeeder::class,
+            BinhLuanSeeder::class,
+            // GheSeeder::class,
             SuatChieuSeeder::class,
-            VeSeeder::class,
+            // VeSeeder::class,
             ChucVuSeeder::class,
             NhanVienSeeder::class,
             KhachHangSeeder::class,
             DichVuSeeder::class,
-            ChiTietDichVuSeeder::class,
+            // ChiTietDichVuSeeder::class,
             VoucherSeeder::class,
             ChucNangSeeder::class,
             DonHangSeeder::class,

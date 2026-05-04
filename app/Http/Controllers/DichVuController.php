@@ -21,6 +21,7 @@ class DichVuController extends Controller
     {
         $data = DichVu::create([
             'ten_dich_vu'   => $request->ten_dich_vu,
+            'hinh_anh'      => $request->hinh_anh,
             'gia'           => $request->gia,
             'mo_ta'         => $request->mo_ta,
             'tinh_trang'    => $request->tinh_trang
@@ -37,6 +38,7 @@ class DichVuController extends Controller
     {
         DichVu::where('id', $request->id)->update([
             'ten_dich_vu'   => $request->ten_dich_vu,
+            'hinh_anh'      => $request->hinh_anh,
             'gia'           => $request->gia,
             'mo_ta'         => $request->mo_ta,
             'tinh_trang'    => $request->tinh_trang
@@ -67,6 +69,14 @@ class DichVuController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Thay đổi trạng thái dịch vụ thành công',
+        ]);
+    }
+
+    public function getDataClientDichVu()
+    {
+        $data = DichVu::all();
+        return response()->json([
+            'data' => $data
         ]);
     }
 }

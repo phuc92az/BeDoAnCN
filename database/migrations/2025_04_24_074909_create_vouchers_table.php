@@ -16,10 +16,9 @@ return new class extends Migration
             $table->string('ma_code')->unique();
             $table->dateTime('thoi_gian_bat_dau');
             $table->dateTime('thoi_gian_ket_thuc');
-            $table->integer('loai_giam');
             $table->integer('so_giam_gia');
             $table->integer('so_tien_toi_da');
-            $table->integer('ve_toi_thieu');
+            $table->integer('so_tien_giam_gia');
             $table->integer('tinh_trang')->default(1); // 1 = Hoạt động, 0 =
             $table->timestamps();
         });

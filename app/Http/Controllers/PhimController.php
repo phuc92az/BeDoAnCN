@@ -9,13 +9,9 @@ class PhimController extends Controller
 {
     public function getData()
     {
-        $data = Phim::join('the_loai_phims', 'phims.id_the_loai',  'the_loai_phims.id')
-            ->select('phims.*', 'the_loai_phims.ten_the_loai')
-            ->get();
+        $data = Phim::get();
 
         return response()->json([
-            'success' => true,
-            'message' => 'Lấy dữ liệu thành công',
             'data' => $data
         ]);
     }
@@ -26,11 +22,16 @@ class PhimController extends Controller
             'ten_phim'          => $request->ten_phim,
             'dao_dien'          => $request->dao_dien,
             'dien_vien'         => $request->dien_vien,
+            'hinh_anh'          => $request->hinh_anh,
+            'quoc_gia'          => $request->quoc_gia,
+            'nha_san_xuat'      => $request->nha_san_xuat,
+            'trailer'           => $request->trailer,
             'ngay_phat_hanh'    => $request->ngay_phat_hanh,
+            'ngon_ngu'          => $request->ngon_ngu,
+            'the_loai'          => $request->the_loai,
             'thoi_luong'        => $request->thoi_luong,
-            'mo_ta'             => $request->mo_ta,
+            'noi_dung'          => $request->noi_dung,
             'tinh_trang'        => $request->tinh_trang,
-            'id_the_loai'       => $request->id_the_loai,
         ]);
 
         return response()->json([
@@ -45,11 +46,16 @@ class PhimController extends Controller
             'ten_phim'          => $request->ten_phim,
             'dao_dien'          => $request->dao_dien,
             'dien_vien'         => $request->dien_vien,
+            'hinh_anh'          => $request->hinh_anh,
+            'quoc_gia'          => $request->quoc_gia,
+            'nha_san_xuat'      => $request->nha_san_xuat,
+            'trailer'           => $request->trailer,
             'ngay_phat_hanh'    => $request->ngay_phat_hanh,
+            'ngon_ngu'          => $request->ngon_ngu,
+            'the_loai'          => $request->the_loai,
             'thoi_luong'        => $request->thoi_luong,
-            'mo_ta'             => $request->mo_ta,
+            'noi_dung'          => $request->noi_dung,
             'tinh_trang'        => $request->tinh_trang,
-            'id_the_loai'       => $request->id_the_loai,
         ]);
 
         return response()->json([
@@ -71,12 +77,41 @@ class PhimController extends Controller
     public function changeStatus(Request $request)
     {
         $phim = Phim::where('id', $request->id)->first();
-        $phim->tinh_trang = !$phim->tinh_trang;
+        if ($phim->tinh_trang == Phim::DANG_CHIEU) {
+            $phim->tinh_trang = Phim::NGUNG_CHIEU;
+        } else if ($phim->tinh_trang == Phim::SAP_CHIEU) {
+            $phim->tinh_trang = Phim::DANG_CHIEU;
+        } else {
+            $phim->tinh_trang = Phim::SAP_CHIEU;
+        }
         $phim->save();
 
         return response()->json([
             'status'    => true,
             'message'   => 'Thay đổi trạng thái phim thành công',
+        ]);
+    }
+
+    public function getDataClientPhim()
+    {
+        $data = Phim::where('tinh_trang', '>', 0)->get();
+
+        return response()->json([
+            'status'    => true,
+            'data'      => $data,
+        ]);
+    }
+
+    public function search(Request $request)
+    {
+        $noi_dung = '%' . $request->noi_dung . '%';
+
+        $data = Phim::where('ten_phim', 'like', $noi_dung)
+            ->orWhere('dao_dien', 'like', $noi_dung)
+            ->get();
+
+        return response()->json([
+            'data' => $data
         ]);
     }
 }

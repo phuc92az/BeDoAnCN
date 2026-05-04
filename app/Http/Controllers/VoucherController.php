@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Voucher;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class VoucherController extends Controller
@@ -23,10 +24,9 @@ class VoucherController extends Controller
             'ma_code'               => $request->ma_code,
             'thoi_gian_bat_dau'     => $request->thoi_gian_bat_dau,
             'thoi_gian_ket_thuc'    => $request->thoi_gian_ket_thuc,
-            'loai_giam'             => $request->loai_giam,
             'so_giam_gia'           => $request->so_giam_gia,
             'so_tien_toi_da'        => $request->so_tien_toi_da,
-            've_toi_thieu'          => $request->ve_toi_thieu,
+            'so_tien_giam_gia'      => $request->so_tien_giam_gia,
             'tinh_trang'            => $request->tinh_trang
         ]);
         return response()->json([
@@ -42,10 +42,9 @@ class VoucherController extends Controller
             'ma_code'               => $request->ma_code,
             'thoi_gian_bat_dau'     => $request->thoi_gian_bat_dau,
             'thoi_gian_ket_thuc'    => $request->thoi_gian_ket_thuc,
-            'loai_giam'             => $request->loai_giam,
             'so_giam_gia'           => $request->so_giam_gia,
             'so_tien_toi_da'        => $request->so_tien_toi_da,
-            've_toi_thieu'          => $request->ve_toi_thieu,
+            'so_tien_giam_gia'      => $request->so_tien_giam_gia,
             'tinh_trang'            => $request->tinh_trang
         ]);
 
@@ -75,5 +74,28 @@ class VoucherController extends Controller
             'status' => true,
             'message' => 'Thay đổi trạng thái voucher thành công',
         ]);
+    }
+
+    public function findVoucher(Request $request)
+    {
+        $now  = Carbon::now();
+        $data = Voucher::where('ma_code', $request->ma_code)
+            ->whereDate('thoi_gian_bat_dau', "<=", $now)
+            ->whereDate('thoi_gian_ket_thuc', ">=", $now)
+            ->where('tinh_trang', 1)
+            ->first();
+        if ($data) {
+            return response()->json([
+                'status'    => true,
+                'message'   => 'Đã áp mã voucher thành công!',
+                'data'      => $data
+            ]);
+        } else {
+            return response()->json([
+                'status'    => false,
+                'message'   => 'Voucher đã hết hạn hoặc không đúng',
+            ]);
+        }
+
     }
 }
