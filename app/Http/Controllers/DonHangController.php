@@ -230,11 +230,11 @@ class DonHangController extends Controller
         Log::info("Bắt đầu giao dịch tự động " . Carbon::now());
 
         $payload = [
-            "USERNAME"  => "THANHTRUONG2311",
-            "PASSWORD"  => "TruongCuaMaiLinh2809",
+            "USERNAME"  => "PHUC11A2",
+            "PASSWORD"  => "02112004Phuc@!",
             "DAY_BEGIN" => "09/07/2025",
             "DAY_END"   => "15/07/2025",
-            "NUMBER_MB" => "1910061030119"
+            "NUMBER_MB" => "0862035911"
         ];
 
         $client = new \GuzzleHttp\Client();

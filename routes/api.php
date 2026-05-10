@@ -3,6 +3,7 @@
 use App\Http\Controllers\BaiVietController;
 use App\Http\Controllers\BinhLuanController;
 use App\Http\Controllers\ChatBotController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ChiTietBaiVietController;
 use App\Http\Controllers\ChiTietDichVuController;
 use App\Http\Controllers\ChiTietPhimController;
@@ -196,10 +197,11 @@ Route::prefix('client')->group(function () {
     Route::post('/chi-tiet-phim/get-data', [ChiTietPhimController::class, 'getDataPhim']);
     // CHI TIET BAI VIET
     Route::post('/chi-tiet-bai-viet/get-data', [ChiTietBaiVietController::class, 'getDataBaiViet']);
-    Route::post('/chat-bot',[ChatBotController::class,'postChat']);
+    Route::post('/chat', [ChatController::class, 'chat']);
 });
 
 
 
 Route::get('/test-mail', [TestController::class, 'testMail']);
 Route::get('/auto', [DonHangController::class, 'autoGiaoDich']);
+
