@@ -57,7 +57,7 @@ class DonHangController extends Controller
         $list_ve = $data->where('type', 1)->pluck('id')->all();
         $list_dv = $data->where('type', 2)->pluck('id')->all();
         $ds_ve      = Ve::where('id_don_hang', 0)->whereIn('id', $list_ve)->get();
-        $tien_dv    = 0;
+        $tien_dv    = DichVu::whereIn('id', $list_dv)->sum('gia');
 
         $noi_dung['ds_dv'] = [];
 
@@ -134,7 +134,7 @@ class DonHangController extends Controller
             $noi_dung['ma_giam_gia']    = $request->ma_code ? $request->ma_code : "NO";
             $noi_dung['tien_giam_gia']  = $tien_giam_gia;
             $noi_dung['tam_tinh']       = $tong_tien;
-            $noi_dung['so_tien']        = $noi_dung['tam_tinh'] - $noi_dung['tien_giam_gia'];
+            $noi_dung['so_tien']        = $noi_dung['tam_tinh'] - $noi_dung['tien_giam_gia'] ;
             $noi_dung['ma_don_hang']    = $don_hang->ma_don_hang;
             $noi_dung['link_qr_code'] = 'https://img.vietqr.io/image/MBBank-0862035911-compact.png?amount=' . $noi_dung['so_tien'] . '&addInfo=' . $noi_dung['ma_don_hang'];
 

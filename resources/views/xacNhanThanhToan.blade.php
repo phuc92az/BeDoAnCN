@@ -131,7 +131,8 @@
                                                     {{ $value->ten_dich_vu }}</td>
                                                 <td
                                                     style="padding: 12px; text-align: right; color: #1a1a2e; font-weight: 600; font-size: 14px; border-bottom: 1px solid #f8f9fa;">
-                                                    {{ number_format($value->gia_ve, 0) }}</td>
+                                                    {{ number_format($value->gia, 0) }}</td>
+
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -151,7 +152,7 @@
                                     style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
                                     <span style="color: #856404; font-size: 14px;">Số Tiền Giảm:</span>
                                     <span style="color: #e17055; font-weight: bold; font-size: 14px; padding-left:20px">
-                                        -{{ number_format($data['tien_giam_gia']) }}</span>
+                                        {{ number_format($data['tien_giam_gia']) }}</span>
                                 </div>
                             </div>
 
@@ -162,7 +163,7 @@
                                     style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                                     <span style="color: #ffffff; font-size: 16px;">Tạm Tính:</span>
                                     <span style="color: #ffffff; font-size: 16px; padding-left:20px">
-                                        {{ number_format($data['tam_tinh']) }}</span>
+                                        {{ number_format($data['tam_tinh']) }} </span>
                                 </div>
                                 <div
                                     style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
