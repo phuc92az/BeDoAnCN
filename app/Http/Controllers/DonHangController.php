@@ -57,24 +57,13 @@ class DonHangController extends Controller
         $list_ve = $data->where('type', 1)->pluck('id')->all();
         $list_dv = $data->where('type', 2)->pluck('id')->all();
         $ds_ve      = Ve::where('id_don_hang', 0)->whereIn('id', $list_ve)->get();
-        $tien_dv    = DichVu::whereIn('id', $list_dv)->sum('gia');
-
+        $tien_dv    = 0;
         $noi_dung['ds_dv'] = [];
-
-        // Cách A: 1 giá cố định cho tất cả dịch vụ
-        $fixedPrice = 10000; // <-- chỉnh giá bạn muốn
-        $tien_dv = count($list_dv) * $fixedPrice;
-
-        // Lưu thông tin dịch vụ (nếu cần thông tin đầy đủ, lấy 1 lần)
-        $services = DichVu::whereIn('id', $list_dv)->get()->keyBy('id');
-        foreach ($list_dv as $id) {
-            if (isset($services[$id])) {
-                $noi_dung['ds_dv'][] = $services[$id];
-            }
+        foreach ($list_dv as $key => $value) {
+            $tien_dv = $tien_dv + DichVu::where('id', $value)->first()->gia;
+            array_push($noi_dung['ds_dv'], DichVu::where('id', $value)->first());
         }
-        if($tien_dv ){
 
-        }
         if (count($ds_ve) == count($list_ve)) {
             $tien_ve = $ds_ve->sum('gia_ve');
             $tong_tien = $tien_ve + $tien_dv;
@@ -114,8 +103,8 @@ class DonHangController extends Controller
                     'id_don_hang'   => $don_hang->id,
                     'id_dich_vu'    => $value,
                     'so_luong'      => 1,
-                    'don_gia'       => $fixedPrice,   // dùng giá cố định
-                    'thanh_tien'    => $fixedPrice,   // dùng giá cố định
+                    'don_gia'       => DichVu::where('id', $value)->first()->gia,
+                    'thanh_tien'    => DichVu::where('id', $value)->first()->gia,
                     'ghi_chu'       => ""
                 ]);
             }
@@ -134,7 +123,7 @@ class DonHangController extends Controller
             $noi_dung['ma_giam_gia']    = $request->ma_code ? $request->ma_code : "NO";
             $noi_dung['tien_giam_gia']  = $tien_giam_gia;
             $noi_dung['tam_tinh']       = $tong_tien;
-            $noi_dung['so_tien']        = $noi_dung['tam_tinh'] - $noi_dung['tien_giam_gia'] ;
+            $noi_dung['so_tien']        = $noi_dung['tam_tinh'] - $noi_dung['tien_giam_gia'];
             $noi_dung['ma_don_hang']    = $don_hang->ma_don_hang;
             $noi_dung['link_qr_code'] = 'https://img.vietqr.io/image/MBBank-0862035911-compact.png?amount=' . $noi_dung['so_tien'] . '&addInfo=' . $noi_dung['ma_don_hang'];
 
